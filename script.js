@@ -1,28 +1,94 @@
 // TTH — Tamil To Hindi
 // Add or edit dictionary entries in this file. Search works with Tamil, Hindi and English pronunciation.
+
 const WORDS = [
-  { tamil: "வணக்கம்", pronunciation: "Vanakkam", hindi: "नमस्ते", category: "Greetings", popular: 1 },
-  { tamil: "இன்று", pronunciation: "Indru", hindi: "आज", category: "Daily words", popular: 2 },
-  { tamil: "நாளை", pronunciation: "Naalai", hindi: "कल", category: "Daily words", popular: 3 },
-  { tamil: "நன்றி", pronunciation: "Nandri", hindi: "धन्यवाद", category: "Greetings", popular: 4 },
-  { tamil: "தண்ணீர்", pronunciation: "Thanneer", hindi: "पानी", category: "Basic words", popular: 5 },
-  { tamil: "சாப்பாடு", pronunciation: "Saappaadu", hindi: "खाना", category: "Food", popular: 6 },
-  { tamil: "வீடு", pronunciation: "Veedu", hindi: "घर", category: "Basic words", popular: 7 },
-  { tamil: "அம்மா", pronunciation: "Amma", hindi: "माँ", category: "Family", popular: 8 },
-  { tamil: "அப்பா", pronunciation: "Appa", hindi: "पिताजी", category: "Family", popular: 9 },
-  { tamil: "நல்லது", pronunciation: "Nalladhu", hindi: "अच्छा", category: "Daily words", popular: 10 },
-  { tamil: "எப்படி இருக்கிறீர்கள்?", pronunciation: "Eppadi irukkireergal?", hindi: "आप कैसे हैं?", category: "Conversation", popular: 11 },
-  { tamil: "போகலாம்", pronunciation: "Pogalaam", hindi: "चल सकते हैं", category: "Conversation", popular: 12 }
-];
+  // Family
+  { tamil: "அம்மா", hindi: "माँ", pronunciation: "amma", category: "Family" },
+  { tamil: "அப்பா", hindi: "पिता", pronunciation: "appa", category: "Family" },
+  { tamil: "அண்ணன்", hindi: "बड़ा भाई", pronunciation: "annan", category: "Family" },
+  { tamil: "தம்பி", hindi: "छोटा भाई", pronunciation: "thambi", category: "Family" },
+  { tamil: "அக்கா", hindi: "बड़ी बहन", pronunciation: "akka", category: "Family" },
+  { tamil: "தங்கை", hindi: "छोटी बहन", pronunciation: "thangai", category: "Family" },
+  { tamil: "பாட்டி", hindi: "दादी / नानी", pronunciation: "paatti", category: "Family" },
+  { tamil: "தாத்தா", hindi: "दादा / नाना", pronunciation: "thaatha", category: "Family" },
+  { tamil: "மகன்", hindi: "बेटा", pronunciation: "magan", category: "Family" },
+  { tamil: "மகள்", hindi: "बेटी", pronunciation: "magal", category: "Family" },
 
-// Add your own Instagram Reel / YouTube Shorts links here.
-// Example: { title: "5 useful Tamil words", description: "Learn five everyday words.", tamil: "வணக்கம்", hindi: "नमस्ते", url: "https://www.instagram.com/reel/YOUR_REEL_ID/" }
-const REELS = [
-  { title: "Start with everyday Tamil", description: "A few useful words to begin your Tamil learning journey.", tamil: "வணக்கம்", hindi: "नमस्ते", url: "" },
-  { title: "Words you can use daily", description: "Build your vocabulary with simple everyday words.", tamil: "நன்றி", hindi: "धन्यवाद", url: "" },
-  { title: "Learn one word at a time", description: "Small lessons make learning feel easier.", tamil: "இன்று", hindi: "आज", url: "" }
-];
+  // Daily words
+  { tamil: "வணக்கம்", hindi: "नमस्ते", pronunciation: "vanakkam", category: "Daily" },
+  { tamil: "நன்றி", hindi: "धन्यवाद", pronunciation: "nandri", category: "Daily" },
+  { tamil: "ஆம்", hindi: "हाँ", pronunciation: "aam", category: "Daily" },
+  { tamil: "இல்லை", hindi: "नहीं", pronunciation: "illai", category: "Daily" },
+  { tamil: "சரி", hindi: "ठीक है", pronunciation: "sari", category: "Daily" },
+  { tamil: "வேண்டாம்", hindi: "नहीं चाहिए", pronunciation: "vendam", category: "Daily" },
+  { tamil: "வேண்டும்", hindi: "चाहिए", pronunciation: "vendum", category: "Daily" },
+  { tamil: "மன்னிக்கவும்", hindi: "माफ़ कीजिए", pronunciation: "mannikkavum", category: "Daily" },
+  { tamil: "தயவு செய்து", hindi: "कृपया", pronunciation: "dayavu seithu", category: "Daily" },
+  { tamil: "பரவாயில்லை", hindi: "कोई बात नहीं", pronunciation: "paravaillai", category: "Daily" },
 
+  // Questions
+  { tamil: "என்ன", hindi: "क्या", pronunciation: "enna", category: "Questions" },
+  { tamil: "யார்", hindi: "कौन", pronunciation: "yaar", category: "Questions" },
+  { tamil: "எங்கே", hindi: "कहाँ", pronunciation: "enge", category: "Questions" },
+  { tamil: "எப்போது", hindi: "कब", pronunciation: "eppodhu", category: "Questions" },
+  { tamil: "ஏன்", hindi: "क्यों", pronunciation: "yen", category: "Questions" },
+  { tamil: "எப்படி", hindi: "कैसे", pronunciation: "eppadi", category: "Questions" },
+  { tamil: "எவ்வளவு", hindi: "कितना", pronunciation: "evvalavu", category: "Questions" },
+  { tamil: "எது", hindi: "कौन सा", pronunciation: "edhu", category: "Questions" },
+
+  // Food
+  { tamil: "தண்ணீர்", hindi: "पानी", pronunciation: "thanneer", category: "Food" },
+  { tamil: "சாப்பாடு", hindi: "खाना", pronunciation: "saappaadu", category: "Food" },
+  { tamil: "சாதம்", hindi: "चावल", pronunciation: "saadham", category: "Food" },
+  { tamil: "பால்", hindi: "दूध", pronunciation: "paal", category: "Food" },
+  { tamil: "தயிர்", hindi: "दही", pronunciation: "thayir", category: "Food" },
+  { tamil: "சர்க்கரை", hindi: "चीनी", pronunciation: "sarkkarai", category: "Food" },
+  { tamil: "உப்பு", hindi: "नमक", pronunciation: "uppu", category: "Food" },
+  { tamil: "பழம்", hindi: "फल", pronunciation: "pazham", category: "Food" },
+  { tamil: "காய்கறி", hindi: "सब्ज़ी", pronunciation: "kaaykari", category: "Food" },
+  { tamil: "தேநீர்", hindi: "चाय", pronunciation: "thenir", category: "Food" },
+
+  // Time
+  { tamil: "இன்று", hindi: "आज", pronunciation: "indru", category: "Time" },
+  { tamil: "நேற்று", hindi: "कल (बीता हुआ)", pronunciation: "netru", category: "Time" },
+  { tamil: "நாளை", hindi: "कल (आने वाला)", pronunciation: "naalai", category: "Time" },
+  { tamil: "காலை", hindi: "सुबह", pronunciation: "kaalai", category: "Time" },
+  { tamil: "மாலை", hindi: "शाम", pronunciation: "maalai", category: "Time" },
+  { tamil: "இரவு", hindi: "रात", pronunciation: "iravu", category: "Time" },
+  { tamil: "இப்போது", hindi: "अभी", pronunciation: "ippodhu", category: "Time" },
+  { tamil: "நேரம்", hindi: "समय", pronunciation: "neram", category: "Time" },
+
+  // Places
+  { tamil: "வீடு", hindi: "घर", pronunciation: "veedu", category: "Places" },
+  { tamil: "பள்ளி", hindi: "स्कूल", pronunciation: "palli", category: "Places" },
+  { tamil: "கடை", hindi: "दुकान", pronunciation: "kadai", category: "Places" },
+  { tamil: "கோவில்", hindi: "मंदिर", pronunciation: "kovil", category: "Places" },
+  { tamil: "மருத்துவமனை", hindi: "अस्पताल", pronunciation: "maruthuvamanai", category: "Places" },
+  { tamil: "ஊர்", hindi: "गाँव / शहर", pronunciation: "oor", category: "Places" },
+  { tamil: "சாலை", hindi: "सड़क", pronunciation: "saalai", category: "Places" },
+
+  // Actions
+  { tamil: "வா", hindi: "आओ", pronunciation: "vaa", category: "Actions" },
+  { tamil: "போ", hindi: "जाओ", pronunciation: "po", category: "Actions" },
+  { tamil: "உட்கார்", hindi: "बैठो", pronunciation: "utkaar", category: "Actions" },
+  { tamil: "எழுந்திரு", hindi: "उठो", pronunciation: "ezhundhiru", category: "Actions" },
+  { tamil: "சாப்பிடு", hindi: "खाओ", pronunciation: "saappidu", category: "Actions" },
+  { tamil: "குடி", hindi: "पीओ", pronunciation: "kudi", category: "Actions" },
+  { tamil: "பார்", hindi: "देखो", pronunciation: "paar", category: "Actions" },
+  { tamil: "கேள்", hindi: "सुनो", pronunciation: "kel", category: "Actions" },
+  { tamil: "பேசு", hindi: "बोलो", pronunciation: "pesu", category: "Actions" },
+  { tamil: "ஓடு", hindi: "दौड़ो", pronunciation: "odu", category: "Actions" },
+
+  // Feelings and descriptions
+  { tamil: "நல்லது", hindi: "अच्छा", pronunciation: "nalladhu", category: "Feelings" },
+  { tamil: "கெட்டது", hindi: "बुरा", pronunciation: "kettadhu", category: "Feelings" },
+  { tamil: "அழகு", hindi: "सुंदरता", pronunciation: "azhagu", category: "Feelings" },
+  { tamil: "மகிழ்ச்சி", hindi: "खुशी", pronunciation: "magizhchi", category: "Feelings" },
+  { tamil: "கோபம்", hindi: "गुस्सा", pronunciation: "kobam", category: "Feelings" },
+  { tamil: "பயம்", hindi: "डर", pronunciation: "bayam", category: "Feelings" },
+  { tamil: "பசி", hindi: "भूख", pronunciation: "pasi", category: "Feelings" },
+  { tamil: "தாகம்", hindi: "प्यास", pronunciation: "thaagam", category: "Feelings" }
+];
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const normalize = value => String(value || "").toLocaleLowerCase("hi").trim();
