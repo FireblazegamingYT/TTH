@@ -89,6 +89,7 @@ const WORDS = [
   { tamil: "பசி", hindi: "भूख", pronunciation: "pasi", category: "Feelings" },
   { tamil: "தாகம்", hindi: "प्यास", pronunciation: "thaagam", category: "Feelings" }
 ];
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const normalize = value => String(value || "").toLocaleLowerCase("hi").trim();
